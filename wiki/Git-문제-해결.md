@@ -14,8 +14,8 @@ git status
 
 ```bash
 git add .
-git commit -m "작업 중간 저장 #12"
-git push -u origin f/12
+git commit -m "feat 대시보드 조회 추가 #12"
+git push -u origin f/12-dashboard
 ```
 
 다른 컴퓨터에 아직 로컬 저장소가 없다면 원격 저장소를 먼저 Clone하고 저장소 폴더로 이동합니다. `OWNER`와 `REPOSITORY`는 실제 GitHub 사용자명과 저장소명으로 바꿉니다.
@@ -29,14 +29,14 @@ Clone을 마쳤거나 이미 로컬 저장소가 있다면 원격 저장소의 �
 
 ```bash
 git fetch origin
-git switch -c f/12 --track origin/f/12
+git switch -c f/12-dashboard --track origin/f/12-dashboard
 ```
 
-그 컴퓨터에 `f/12` 브랜치가 이미 있다면 다음과 같이 최신 내용을 받습니다.
+그 컴퓨터에 `f/12-dashboard` 브랜치가 이미 있다면 다음과 같이 최신 내용을 받습니다.
 
 ```bash
-git switch f/12
-git pull origin f/12
+git switch f/12-dashboard
+git pull origin f/12-dashboard
 ```
 
 ## 수정한 파일을 main을 Pull한 시점으로 되돌리려면?
@@ -86,7 +86,7 @@ git status
 
 ```bash
 git add src/server/UserHandler.java
-git commit -m "충돌 해결 #12"
+git commit -m "fix 브랜치 충돌 해결 #12"
 git push
 ```
 
@@ -98,7 +98,7 @@ git push
 
 ```bash
 git rm config.properties
-git commit -m "잘못 추가한 파일 삭제 #12"
+git commit -m "chore 잘못 추가한 파일 삭제 #12"
 git push
 ```
 
@@ -107,7 +107,7 @@ git push
 ```bash
 git rm --cached config.properties
 git add .gitignore
-git commit -m "설정 파일 추적 제외 #12"
+git commit -m "chore 설정 파일 추적 제외 #12"
 git push
 ```
 
@@ -160,7 +160,7 @@ git filter-repo --sensitive-data-removal --replace-text ../passwords.txt
 
 ```bash
 git add 수정한_파일 .gitignore
-git commit -m "민감정보 제거"
+git commit -m "fix 민감정보 제거"
 ```
 
 10. `git remote -v`를 실행합니다. `origin`이 나오지 않으면 다시 등록합니다.
@@ -204,7 +204,7 @@ git clone https://github.com/OWNER/REPOSITORY.git
 수정한 파일을 그대로 둔 상태에서 작업 브랜치를 생성합니다. `git add`를 실행한 뒤라도 방법은 같습니다.
 
 ```bash
-git switch -c f/12
+git switch -c f/12-dashboard
 ```
 
 수정 내용과 Add 상태는 새 브랜치로 그대로 따라갑니다. 이후 작업을 계속하면 됩니다.
@@ -214,7 +214,7 @@ git switch -c f/12
 잘못 만든 Commit을 작업 브랜치에 보존합니다.
 
 ```bash
-git switch -c f/12
+git switch -c f/12-dashboard
 ```
 
 그다음 `main`을 원격 저장소와 같은 상태로 되돌립니다.
@@ -241,9 +241,9 @@ git push origin main
 이제 되돌린 `main`에서 작업 브랜치를 만들고, 기존 Commit의 작업 내용을 다시 적용합니다.
 
 ```bash
-git switch -c f/12
+git switch -c f/12-dashboard
 git cherry-pick 잘못된_커밋_ID
-git push -u origin f/12
+git push -u origin f/12-dashboard
 ```
 
 이후 작업 브랜치에서 테스트하고 Pull Request를 작성합니다.
@@ -257,7 +257,7 @@ git status --short
 
 # 2. 현재 작업이 남아 있다면 먼저 커밋
 git add <파일명>
-git commit -m "작업 내용"
+git commit -m "feat 대시보드 조회 추가 #12"
 
 # 3. main 최신 정보 가져오기
 git fetch origin
